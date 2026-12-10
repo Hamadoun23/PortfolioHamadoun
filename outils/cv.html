@@ -8,31 +8,30 @@
 <style>
   @page { size: A4; margin: 0; }
   * { box-sizing: border-box; }
-  :root { --nuit: #2C2B3F; --kit: #121619; --profond: #111C36; --gris: #5b5a74; --trait: #dcdce6; --police: "Inter", sans-serif; --titre: "Anton", sans-serif; }
+  :root { --nuit: #2C2B3F; --kit: #121619; --profond: #111C36; --gris: #55546c; --trait: #dcdce6; --police: "Inter", sans-serif; --titre: "Anton", sans-serif; }
   html, body { margin: 0; }
-  body { font: 400 8.4pt/1.4 var(--police); color: var(--kit); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font: 400 9pt/1.45 var(--police); color: var(--kit); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   h1, h2, h3, h4, p { margin: 0; }
-  .page { width: 210mm; height: 297mm; overflow: hidden; display: flex; flex-direction: column; background: #fff; }
+  .page { width: 210mm; height: 297mm; overflow: hidden; display: flex; flex-direction: column; background: #fff; break-after: page; }
+  .page:last-child { break-after: auto; }
+  .page:first-child .corps { justify-content: space-between; }
+  .page:last-child .corps { gap: 9mm; }
 
-  /* ---- bandeau ---- */
-  .bandeau { position: relative; height: 70mm; flex: none; overflow: hidden; color: #fff;
-    background: radial-gradient(circle, rgba(255,255,255,.06) .5px, transparent .9px) 0 0 / 2.4mm 2.4mm, linear-gradient(160deg, #34334c, var(--profond) 70%, var(--kit)); }
-  .motif { position: absolute; right: -6mm; top: -14mm; font: 400 70mm/1 var(--titre); color: rgba(255,255,255,.035); letter-spacing: -.02em; }
-  .buste { position: absolute; right: 2mm; bottom: 0; height: 67mm; filter: drop-shadow(0 4mm 6mm rgba(0,0,0,.45)); }
-  .identite { position: absolute; left: 11mm; top: 9mm; }
-  .surtitre { font: 600 7pt/1 var(--police); letter-spacing: .32em; text-transform: uppercase; color: #c9cae0; }
-  h1 { margin-top: 2.4mm; font: 400 36pt/.9 var(--titre); text-transform: uppercase; letter-spacing: .01em; }
-  .titre { margin-top: 2.4mm; font: 600 11pt/1.2 var(--police); }
-  .accroche { margin-top: 2mm; max-width: 98mm; font-size: 8.6pt; color: rgba(255,255,255,.78); }
-  .contacts { position: absolute; left: 11mm; bottom: 6mm; display: grid; grid-template-columns: auto auto; gap: 1.6mm 7mm; font-size: 8pt; }
-  .contacts span { display: flex; align-items: center; gap: 1.8mm; }
-  .mini { width: 3.4mm; height: 3.4mm; fill: none; stroke: #c9cae0; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  /* bandeau épuré */
+  .bandeau { position: relative; height: 74mm; flex: none; overflow: hidden; color: #fff; background: linear-gradient(120deg, var(--nuit), var(--profond)); }
+  .buste { position: absolute; right: 10mm; bottom: 0; height: 66mm; }
+  .identite { position: absolute; left: 13mm; top: 50%; translate: 0 -50%; width: 118mm; }
+  h1 { font: 400 36pt/.95 var(--titre); text-transform: uppercase; letter-spacing: .02em; }
+  .titre { margin-top: 3mm; font: 600 13pt/1.2 var(--police); }
+  .bio { margin-top: 3.4mm; font-size: 9pt; line-height: 1.5; color: rgba(255,255,255,.85); }
 
-  .corps { flex: 1; display: flex; flex-direction: column; padding: 6.5mm 11mm 7mm; gap: 6.2mm; }
-  h2 { display: flex; align-items: center; gap: 3mm; margin-bottom: 2.6mm; font: 400 12pt/1 var(--titre); letter-spacing: .06em; text-transform: uppercase; color: var(--nuit); }
-  h2::after { content: ""; flex: 1; height: .3mm; background: var(--trait); }
+  .coord { flex: none; display: flex; justify-content: space-between; padding: 3.4mm 13mm; background: #f1f1f6; font-size: 8.8pt; color: var(--nuit); }
+  .coord span { display: flex; align-items: center; gap: 1.8mm; }
+  .mini { width: 3.6mm; height: 3.6mm; fill: none; stroke: var(--nuit); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
-  /* ---- illustrations (styles du portfolio, figées pour l'impression) ---- */
+  .corps { flex: 1; display: flex; flex-direction: column; padding: 8mm 13mm 9mm; gap: 8mm; }
+  h2 { margin-bottom: 3mm; font: 400 13pt/1 var(--titre); letter-spacing: .06em; text-transform: uppercase; color: var(--nuit); }
+
   .ill { display: block; width: 100%; height: auto; overflow: visible;
   --l: rgba(255,255,255,.88); --p: #2C2B3F; --p2: #111C36; --a: #5b5a80; --a2: #c9cae0; }
 .surface .ill, .ill.clair { --l: #2C2B3F; --p: #ffffff; --p2: #e4e4ee; --a: #9a9db3; --a2: #2C2B3F; }
@@ -75,87 +74,95 @@
 
   .ill *, .ill { animation: none !important; }
 
-  /* ---- SI / Data / FinTech ---- */
-  .profil { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
-  .profil article { padding: 3mm 3.4mm 3.2mm; border-radius: 3mm; color: #fff; background: linear-gradient(160deg, #34334c, var(--profond)); }
-  .profil .ill { height: 23mm; margin-bottom: 2.2mm; }
-  .profil h3 { font: 400 11pt/1 var(--titre); text-transform: uppercase; letter-spacing: .03em; }
-  .profil p { margin-top: 1mm; font-size: 7.6pt; line-height: 1.35; color: rgba(255,255,255,.75); }
+  .profil { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .profil article { padding: 3.4mm 4mm 4mm; border-radius: 3mm; color: #fff; background: linear-gradient(160deg, #34334c, var(--profond)); }
+  .profil .ill { height: 30mm; margin-bottom: 3mm; }
+  .profil h3 { font: 400 12pt/1.05 var(--titre); text-transform: uppercase; letter-spacing: .03em; }
+  .profil p { margin-top: 1mm; font-size: 8.6pt; color: rgba(255,255,255,.85); }
 
-  /* ---- frise ---- */
-  .g-axe { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0 4mm 1mm 88mm; font: 400 9pt/1 var(--titre); color: #8a8aa3; }
-  .g-ligne { display: grid; grid-template-columns: 86mm 1fr; gap: 2mm; align-items: center; padding: .9mm 0; border-bottom: .25mm solid #ececf3; }
-  .g-nom { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .g-nom b { font: 700 8pt/1.2 var(--police); color: var(--nuit); margin-right: 1.6mm; }
-  .g-nom span { font-size: 6.9pt; color: var(--gris); }
-  .g-piste { position: relative; height: 3.4mm; margin-right: 4mm; background: repeating-linear-gradient(90deg, rgba(44,43,63,.16) 0 .25mm, transparent .25mm 20%); }
-  .g-piste i { position: absolute; top: .6mm; height: 2.2mm; border-radius: 1.1mm; background: var(--nuit);
-    left: calc(var(--d) / 60 * 100%); width: max(2.2mm, calc((var(--f) - var(--d)) / 60 * 100%)); }
-  .g-piste i.en-cours { border-radius: 1.1mm 0 0 1.1mm; }
-  .g-piste i.en-cours::after { content: ""; position: absolute; right: -2.2mm; top: -.6mm; border: 1.7mm solid transparent; border-left: 2.2mm solid var(--nuit); border-right: 0; }
+  .g-axe { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0 5mm 1.4mm 112mm; font: 400 10pt/1 var(--titre); color: #8a8aa3; }
+  .g-ligne { display: grid; grid-template-columns: 78mm 30mm 1fr; gap: 2mm; align-items: center; padding: 2.6mm 0; border-bottom: .25mm solid #ececf3; }
+  .g-nom b { display: block; font: 700 9.4pt/1.25 var(--police); color: var(--nuit); }
+  .g-date { font: 600 8pt/1.2 var(--police); letter-spacing: .04em; color: var(--nuit); }
+  .g-nom span { font-size: 8.2pt; line-height: 1.35; color: var(--gris); }
+  .g-piste { position: relative; height: 3.6mm; margin-right: 5mm; background: repeating-linear-gradient(90deg, rgba(44,43,63,.14) 0 .25mm, transparent .25mm 20%); }
+  .g-piste i { position: absolute; top: .5mm; height: 2.6mm; border-radius: 1.3mm; background: var(--nuit);
+    left: calc(var(--d) / 60 * 100%); width: max(2.6mm, calc((var(--f) - var(--d)) / 60 * 100%)); }
+  .g-piste i.en-cours { border-radius: 1.3mm 0 0 1.3mm; }
+  .g-piste i.en-cours::after { content: ""; position: absolute; right: -2.4mm; top: -.7mm; border: 2mm solid transparent; border-left: 2.4mm solid var(--nuit); border-right: 0; }
   .g-piste i.flou { background: linear-gradient(90deg, rgba(44,43,63,.12), var(--nuit) 22%); }
 
-  /* ---- projets ---- */
-  .projets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.6mm; }
-  .projet { padding: 2.8mm 3mm; border: .3mm solid var(--trait); border-radius: 2.6mm; }
-  .chiffre { font: 400 22pt/1 var(--titre); color: var(--nuit); }
-  .chiffre small { display: block; margin-top: .6mm; font: 600 6.4pt/1.2 var(--police); letter-spacing: .12em; text-transform: uppercase; color: var(--gris); }
-  .projet h4 { margin-top: 2mm; font: 700 8.4pt/1.2 var(--police); color: var(--kit); }
-  .projet .client { font-size: 6.8pt; color: var(--gris); margin-bottom: 1mm; }
-  .projet p:last-child { font-size: 7.1pt; line-height: 1.35; }
+  .projets { display: grid; grid-template-columns: repeat(4, 1fr) 1.15fr; gap: 3.4mm; }
+  .projet.voir { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6mm; background: var(--nuit); color: #fff; text-align: center; }
+  .projet.voir .qr { width: 19mm; height: 19mm; padding: 1.2mm; border-radius: 1.4mm; background: #fff; }
+  .projet.voir p, .projet.voir p:last-child { font: 600 8pt/1.25 var(--police); color: #fff; margin: 0; }
+  .stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; padding-bottom: 3.4mm; border-bottom: .3mm solid var(--trait); }
+  .stages b { display: block; font: 700 9pt/1.3 var(--police); color: var(--kit); }
+  .stages p { font-size: 8.6pt; }
+  .stages span { font-size: 8pt; color: var(--gris); }
+  h2.trait { display: flex; align-items: center; gap: 3mm; }
+  h2.trait::after { content: ""; flex: 1; height: .3mm; background: var(--trait); }
+  .projet { padding: 3.4mm 4mm; border-radius: 3mm; background: #f1f1f6; }
+  .chiffre { font: 400 26pt/1 var(--titre); color: var(--nuit); }
+  .chiffre small { margin-left: 1.4mm; font: 600 8pt/1 var(--police); letter-spacing: .1em; text-transform: uppercase; color: var(--gris); }
+  .projet h4 { margin-top: 2mm; font: 700 10pt/1.2 var(--police); color: var(--nuit); }
+  .projet p:last-child { margin-top: .6mm; font-size: 8.4pt; color: var(--gris); }
 
-  /* ---- bas : compétences + formation ---- */
-  .bas { display: grid; grid-template-columns: 1fr 62mm; gap: 6mm; }
-  .comps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.4mm 4mm; }
-  .comp { display: flex; gap: 2.4mm; align-items: flex-start; }
-  .comp .ill { width: 8.5mm; flex: none; --l: #2C2B3F; --p: #fff; --p2: #e4e4ee; --a: #9a9db3; --a2: #2C2B3F; }
-  .comp h4 { font: 400 8.6pt/1.1 var(--titre); text-transform: uppercase; letter-spacing: .04em; color: var(--nuit); }
-  .comp p { margin-top: .5mm; font-size: 7pt; line-height: 1.35; color: #3b3a52; }
-  .diplome { display: flex; gap: 2.4mm; margin-bottom: 2.6mm; }
-  .diplome .ico { width: 8.5mm; height: 8.5mm; flex: none; border-radius: 2mm; background: var(--nuit); display: grid; place-items: center; }
-  .diplome .ico svg { width: 5.4mm; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-  .diplome b { display: block; font: 700 7.8pt/1.25 var(--police); color: var(--nuit); }
-  .diplome span { font-size: 6.8pt; color: var(--gris); }
-  .diplome em { display: block; margin-top: .5mm; font-size: 6.6pt; line-height: 1.3; color: #3b3a52; }
-  .diplome .etiquette, .etiquette { display: inline-block; margin-top: .8mm; padding: .4mm 1.6mm; border-radius: 9mm; background: var(--nuit); color: #fff; font: 600 5.6pt/1.4 var(--police); letter-spacing: .1em; text-transform: uppercase; }
+  .haut2 { display: flex; justify-content: space-between; align-items: center; padding: 6mm 13mm; background: linear-gradient(120deg, var(--nuit), var(--profond)); color: #fff; }
+  .haut2 b { font: 400 15pt/1 var(--titre); text-transform: uppercase; letter-spacing: .03em; }
+  .haut2 span { font-size: 8.6pt; color: rgba(255,255,255,.8); }
+  .comps { grid-template-columns: repeat(2, 1fr) !important; }
+  .formations { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .sites { display: flex; flex-wrap: wrap; gap: 2mm; }
+  .sites span { padding: 1.6mm 3.4mm; border-radius: 9mm; background: #f1f1f6; font: 500 8.6pt/1.2 var(--police); color: var(--nuit); }
+  .final { margin-top: auto; display: flex; align-items: center; gap: 6mm; padding: 6mm; border-radius: 4mm; background: linear-gradient(120deg, var(--nuit), var(--profond)); color: #fff; }
+  .final .qr { width: 30mm; height: 30mm; padding: 2mm; border-radius: 2mm; background: #fff; flex: none; }
+  .final b { display: block; font: 400 17pt/1.1 var(--titre); text-transform: uppercase; letter-spacing: .03em; }
+  .final p { margin-top: 1.6mm; font-size: 9pt; color: rgba(255,255,255,.85); }
+  .comps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3.6mm 5mm; }
+  .comp { display: flex; gap: 3mm; align-items: flex-start; }
+  .comp .ill { width: 10mm; flex: none; --l: #2C2B3F; --p: #fff; --p2: #e4e4ee; --a: #9a9db3; --a2: #2C2B3F; }
+  .comp h4 { font: 400 10pt/1.1 var(--titre); text-transform: uppercase; letter-spacing: .04em; color: var(--nuit); }
+  .comp p { margin-top: .8mm; font-size: 8.6pt; line-height: 1.45; color: #3b3a52; }
+  .diplome { display: flex; gap: 2.8mm; margin-bottom: 3.4mm; }
+  .diplome .ico { width: 9mm; height: 9mm; flex: none; border-radius: 2mm; background: var(--nuit); display: grid; place-items: center; }
+  .diplome .ico svg { width: 5.6mm; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .diplome b { display: block; font: 700 9pt/1.25 var(--police); color: var(--nuit); }
+  .diplome span { font-size: 8.2pt; color: var(--gris); }
+  .diplome em { display: block; margin-top: .8mm; font-size: 7.9pt; line-height: 1.35; color: #3b3a52; }
+  .diplome .etiquette { display: inline-block; margin-top: 1.2mm; padding: .5mm 2mm; border-radius: 9mm; background: var(--nuit); color: #fff; font: 600 6.6pt/1.4 var(--police); letter-spacing: .1em; text-transform: uppercase; }
 
-  .scan { position: absolute; left: 113mm; bottom: 6mm; display: flex; align-items: flex-end; gap: 2.4mm; }
-  .scan .qr { width: 19mm; height: 19mm; padding: 1.4mm; border-radius: 1.6mm; background: #fff; }
-  .scan p { font-size: 6.6pt; line-height: 1.3; color: rgba(255,255,255,.75); }
-  .scan b { display: block; font: 400 9pt/1.1 var(--titre); letter-spacing: .06em; text-transform: uppercase; color: #fff; }
-  .pied { margin-top: 2mm; display: flex; align-items: center; gap: 3mm; padding: 2.4mm 3mm; border-radius: 2.6mm; background: #f1f1f6; }
-  .qr { width: 17mm; height: 17mm; flex: none; }
-  .pied b { display: block; font: 400 10pt/1.1 var(--titre); text-transform: uppercase; letter-spacing: .04em; color: var(--nuit); }
-  .pied p { font-size: 6.8pt; line-height: 1.35; color: var(--gris); }
+  .pied { margin-top: auto; display: flex; align-items: center; gap: 4mm; padding-top: 4mm; border-top: .3mm solid var(--trait); }
+  .qr { width: 20mm; height: 20mm; flex: none; }
+  .pied b { display: block; font: 400 12pt/1.1 var(--titre); text-transform: uppercase; letter-spacing: .04em; color: var(--nuit); }
+  .pied p { font-size: 8.8pt; color: var(--gris); }
 </style>
 </head>
 <body>
 <div class="page">
 
   <header class="bandeau">
-    <div class="motif">HC23</div>
     <img class="buste" src="../images/photos/buste.webp" alt="">
     <div class="identite">
-      <h1>Hamadoun<br>Cisse</h1>
+      <h1>Hamadoun Cisse</h1>
       <p class="titre">Spécialiste SI, Data &amp; FinTech</p>
-      <p class="accroche">Concepteur-développeur full-stack et consultant à Bamako.</p>
-    </div>
-    <div class="scan"><svg class="qr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" class="segno"><path class="qrline" stroke="#2c2b3f" d="M0 0.5h7m2 0h2m2 0h5m1 0h3m1 0h1m2 0h7m-33 1h1m5 0h1m2 0h2m2 0h5m2 0h3m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h2m2 0h3m2 0h2m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h5m1 0h1m1 0h1m2 0h2m1 0h1m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h1m2 0h1m4 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h4m3 0h2m3 0h1m1 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h5m2 0h1m2 0h1m2 0h3m-24 1h1m1 0h5m2 0h2m1 0h4m1 0h1m4 0h3m1 0h5m-30 1h1m2 0h1m4 0h1m1 0h1m6 0h3m1 0h2m2 0h2m1 0h2m1 0h1m-29 1h4m2 0h2m3 0h2m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h2m-32 1h2m2 0h2m1 0h3m2 0h1m1 0h1m1 0h1m2 0h3m2 0h1m3 0h3m-31 1h1m1 0h2m2 0h1m2 0h2m7 0h1m5 0h2m1 0h1m1 0h1m1 0h1m-30 1h1m1 0h2m1 0h1m2 0h1m3 0h4m2 0h2m1 0h1m2 0h1m2 0h4m-33 1h4m1 0h2m1 0h1m1 0h1m2 0h2m3 0h2m1 0h2m1 0h3m1 0h1m2 0h1m-28 1h2m1 0h1m3 0h2m3 0h1m1 0h5m2 0h2m1 0h3m-30 1h3m1 0h2m1 0h1m2 0h1m5 0h1m1 0h1m2 0h1m1 0h2m1 0h2m3 0h1m-33 1h1m1 0h1m1 0h2m1 0h2m2 0h4m1 0h2m1 0h2m2 0h1m2 0h2m1 0h4m-33 1h2m3 0h2m2 0h2m3 0h4m4 0h1m4 0h2m1 0h2m-32 1h2m1 0h1m1 0h1m1 0h3m2 0h1m1 0h2m1 0h6m2 0h1m1 0h4m1 0h1m-32 1h1m4 0h2m1 0h2m1 0h1m3 0h1m2 0h3m1 0h3m1 0h3m-30 1h2m1 0h1m3 0h1m2 0h1m2 0h1m1 0h1m2 0h1m4 0h1m2 0h1m2 0h1m2 0h1m-33 1h1m4 0h2m1 0h1m1 0h7m3 0h1m1 0h1m3 0h1m2 0h1m1 0h1m-32 1h1m2 0h1m1 0h1m1 0h2m3 0h1m1 0h2m5 0h1m2 0h1m2 0h6m-33 1h1m1 0h2m2 0h3m1 0h1m2 0h1m1 0h1m1 0h1m6 0h5m2 0h2m-25 1h1m1 0h5m1 0h1m1 0h2m1 0h2m1 0h1m3 0h1m1 0h3m-33 1h7m2 0h4m2 0h1m2 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1m1 0h1m1 0h2m3 0h5m-33 1h1m1 0h3m1 0h1m1 0h2m3 0h1m4 0h1m2 0h1m2 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h3m4 0h2m3 0h2m1 0h3m2 0h2m2 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m3 0h1m3 0h3m4 0h1m1 0h2m2 0h1m-31 1h1m5 0h1m2 0h1m3 0h2m1 0h1m1 0h4m3 0h2m1 0h3m-31 1h7m1 0h1m1 0h1m2 0h2m2 0h4m2 0h3m1 0h1m3 0h1"/></svg>
-<p><b>Portfolio</b>Scannez pour voir<br>projets et sites</p></div>
-    <div class="contacts">
-      <span><svg class="mini" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>+223 83 75 70 33 · WhatsApp</span>
-      <span><svg class="mini" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Bamako, Mali</span>
-      <span><svg class="mini" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>cissehamadoun23@gmail.com</span>
-      <span><svg class="mini" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/></svg>Français · Bambara · Anglais</span>
+      <p class="bio">Spécialiste FinTech, solutions digitales et systèmes d’information, avec une expertise en data analyse. Mon parcours combine développement d’applications, bases de données et analytics, avec une solide compréhension de la finance digitale et de l’inclusion financière (mobile money, bancarisation, scoring de crédit), acquise via mon Master en Banque et Ingénierie Financière. Cette double compétence me permet de concevoir des solutions adaptées au secteur bancaire comme à toute organisation.</p>
     </div>
   </header>
+  <div class="coord">
+    <span><svg class="mini" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>+223 83 75 70 33</span>
+    <span><svg class="mini" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>cissehamadoun23@gmail.com</span>
+    <span><svg class="mini" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Bamako, Mali</span>
+    <span><svg class="mini" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/></svg>Français · Bambara · Anglais</span>
+  </div>
 
   <div class="corps">
     <section>
       <h2>Double compétence</h2>
       <div class="profil">
-        <article><svg class="ill" viewBox="0 0 320 220" role="img" aria-label="Système d'information : un compte unique relié à plusieurs applications métier"><path class="s flux" d="M160 88 L52 44"/><path class="s flux" d="M160 88 L160 44"/><path class="s flux" d="M160 88 L268 44"/><path class="s flux" d="M160 132 L52 176"/><path class="s flux" d="M160 132 L160 176"/><path class="s flux" d="M160 132 L268 176"/><rect class="p" x="20" y="14" width="64" height="30" rx="6"/><text class="t petit" x="52" y="33" text-anchor="middle">RH</text><rect class="p" x="128" y="14" width="64" height="30" rx="6"/><text class="t petit" x="160" y="33" text-anchor="middle">PRODUCTION</text><rect class="p" x="236" y="14" width="64" height="30" rx="6"/><text class="t petit" x="268" y="33" text-anchor="middle">BANQUE</text><rect class="p" x="20" y="176" width="64" height="30" rx="6"/><text class="t petit" x="52" y="195" text-anchor="middle">CHANTIERS</text><rect class="p" x="128" y="176" width="64" height="30" rx="6"/><text class="t petit" x="160" y="195" text-anchor="middle">PLANNING</text><rect class="p" x="236" y="176" width="64" height="30" rx="6"/><text class="t petit" x="268" y="195" text-anchor="middle">FINANCE</text><rect class="p fort" x="116" y="86" width="88" height="48" rx="10"/>
+        <article><svg class="ill" viewBox="0 0 320 220" role="img" aria-label="Système d'information : une architecture en microservices"><path class="s flux" d="M160 88 L52 44"/><path class="s flux" d="M160 88 L160 44"/><path class="s flux" d="M160 88 L268 44"/><path class="s flux" d="M160 132 L52 176"/><path class="s flux" d="M160 132 L160 176"/><path class="s flux" d="M160 132 L268 176"/><rect class="p" x="20" y="14" width="64" height="30" rx="6"/><text class="t petit" x="52" y="33" text-anchor="middle">MODULE</text><rect class="p" x="128" y="14" width="64" height="30" rx="6"/><text class="t petit" x="160" y="33" text-anchor="middle">MODULE</text><rect class="p" x="236" y="14" width="64" height="30" rx="6"/><text class="t petit" x="268" y="33" text-anchor="middle">MODULE</text><rect class="p" x="20" y="176" width="64" height="30" rx="6"/><text class="t petit" x="52" y="195" text-anchor="middle">MODULE</text><rect class="p" x="128" y="176" width="64" height="30" rx="6"/><text class="t petit" x="160" y="195" text-anchor="middle">MODULE</text><rect class="p" x="236" y="176" width="64" height="30" rx="6"/><text class="t petit" x="268" y="195" text-anchor="middle">MODULE</text><rect class="p fort" x="116" y="86" width="88" height="48" rx="10"/>
 <rect class="a2" x="136" y="104" width="14" height="12" rx="2"/><path class="s" d="M139 104 v-4 a4 4 0 0 1 8 0 v4"/>
-<text class="t" x="158" y="114">SSO</text></svg><h3>Systèmes d'information</h3><p>ERP, plateformes métier, compte unique et droits par rôle.</p></article>
+<text class="t" x="158" y="114">API</text></svg><h3>Systèmes d'information</h3><p>ERP et microservices</p></article>
         <article><svg class="ill" viewBox="0 0 320 220" role="img" aria-label="Données : une base de données alimente des tableaux de bord">
 <ellipse class="p" cx="56" cy="60" rx="30" ry="10"/>
 <path class="p" d="M26 60 v96 a30 10 0 0 0 60 0 v-96 a30 10 0 0 1 -60 0z"/>
@@ -168,7 +175,7 @@
 <rect class="a barre" x="136" y="140" width="14" height="40"/><rect class="a barre" x="158" y="122" width="14" height="58"/><rect class="a barre" x="180" y="132" width="14" height="48"/><rect class="a barre" x="202" y="104" width="14" height="76"/><rect class="a barre" x="224" y="96" width="14" height="84"/>
 <polyline class="s trace" points="143,124 165,106 187,116 209,88 231,80"/>
 <circle class="s epais" cx="272" cy="132" r="16"/><path class="s epais acc" d="M272 116 a16 16 0 0 1 14 24"/>
-<path class="s fin" d="M132 182 H292"/></svg><h3>Data</h3><p>Bases de données, tableaux de bord, reporting et pilotage.</p></article>
+<path class="s fin" d="M132 182 H292"/></svg><h3>Data</h3><p>Tableaux de bord et pilotage</p></article>
         <article><svg class="ill" viewBox="0 0 320 220" role="img" aria-label="FinTech : mobile money et score de crédit, du coton à la donnée puis au crédit">
 <rect class="p" x="38" y="14" width="104" height="192" rx="18"/>
 <rect class="p2" x="50" y="34" width="80" height="150" rx="6"/>
@@ -185,34 +192,58 @@
 <g class="a2"><circle cx="207" cy="100" r="2.2"/><circle cx="214" cy="100" r="2.2"/><circle cx="221" cy="100" r="2.2"/><circle cx="207" cy="107" r="2.2"/><circle cx="214" cy="107" r="2.2"/><circle cx="221" cy="107" r="2.2"/><circle cx="207" cy="114" r="2.2"/><circle cx="214" cy="114" r="2.2"/><circle cx="221" cy="114" r="2.2"/></g>
 <circle class="p fort" cx="214" cy="170" r="18"/><circle class="s" cx="214" cy="170" r="11"/>
 <text class="t petit" x="214" y="174" text-anchor="middle">F</text>
-<text class="t" x="242" y="48">COTON</text><text class="t" x="242" y="111">DATA</text><text class="t" x="242" y="174">CRÉDIT</text></svg><h3>FinTech</h3><p>Finance digitale, inclusion financière, mobile money, scoring de crédit.</p></article>
+<text class="t" x="242" y="48">COTON</text><text class="t" x="242" y="111">DATA</text><text class="t" x="242" y="174">CRÉDIT</text></svg><h3>FinTech</h3><p>Mobile money et scoring de crédit</p></article>
       </div>
     </section>
 
     <section>
       <h2>Parcours</h2>
       <div class="g-axe"><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
-      <div class="g-ligne"><div class="g-nom"><b>Groupe Diallo &amp; Associés</b><span>Full-stack &amp; chargé IT · depuis mai 2025</span></div><div class="g-piste"><i class="en-cours" style="--d:40;--f:60"></i></div></div><div class="g-ligne"><div class="g-nom"><b>Consultant indépendant</b><span>Bekst Express · Valérie Tech · Dilitech</span></div><div class="g-piste"><i class="en-cours flou" style="--d:12;--f:60"></i></div></div><div class="g-ligne"><div class="g-nom"><b>Réseau WiFi Zone</b><span>Indépendant · 50+ utilisateurs actifs</span></div><div class="g-piste"><i class="en-cours flou" style="--d:36;--f:60"></i></div></div><div class="g-ligne"><div class="g-nom"><b>Ada Tech SARL</b><span>Stage · Consultant Sage</span></div><div class="g-piste"><i class="" style="--d:31;--f:35"></i></div></div><div class="g-ligne"><div class="g-nom"><b>Diarra Digital Solution</b><span>Stage · Développeur</span></div><div class="g-piste"><i class="" style="--d:19;--f:21"></i></div></div><div class="g-ligne"><div class="g-nom"><b>AGS SARL</b><span>Stage · Technicien fibre optique</span></div><div class="g-piste"><i class="" style="--d:7;--f:10"></i></div></div>
+      <div class="g-ligne"><div class="g-nom"><b>Groupe Diallo &amp; Associés (GDA)</b><span>Développeur, puis concepteur-développeur full-stack &amp; chargé IT</span></div><p class="g-date">Mai 2025 — aujourd'hui</p><div class="g-piste"><i class="en-cours" style="--d:40;--f:60"></i></div></div><div class="g-ligne"><div class="g-nom"><b>Consultant indépendant</b><span>Accompagnement digital : Bekst Express, Valérie Tech, Dilitech</span></div><p class="g-date">2023 — aujourd'hui</p><div class="g-piste"><i class="en-cours flou" style="--d:12;--f:60"></i></div></div>
     </section>
 
     <section>
       <h2>Réalisations</h2>
-      <div class="projets"><div class="projet"><p class="chiffre">6<small>applications</small></p><h4>GDA Hub — ERP</h4><p class="client">Groupe Diallo &amp; Associés</p><p>Compte unique SSO (RS256), RH/finance, production, campagnes BDM/UBA, chantiers, planning, Hadj.</p></div><div class="projet"><p class="chiffre">6<small>pays en temps réel</small></p><h4>DiliOne</h4><p class="client">Dilitech, via Dymo Labs</p><p>CRM avec score client, ventes, stocks partagés, SAV, synchronisés avec Bamako.</p></div><div class="projet"><p class="chiffre">8<small>rôles cloisonnés</small></p><h4>BEKST Pro</h4><p class="client">Bekst Express · en production</p><p>Logistique e-commerce : commandes → livraisons, comptabilité des e-commerçants.</p></div><div class="projet"><p class="chiffre">9<small>sites web livrés</small></p><h4>Sites web</h4><p class="client">GDA, Toguna, VP, Sa'Hello…</p><p>Sites institutionnels, catalogues, boutiques et pages événement.</p></div></div>
+      <div class="projets"><div class="projet"><p class="chiffre">ERP<small></small></p><h4>GDA Hub</h4><p>ERP en microservices</p></div><div class="projet"><p class="chiffre">6<small>pays</small></p><h4>DiliOne</h4><p>CRM, ventes, stocks et SAV en temps réel</p></div><div class="projet"><p class="chiffre">8<small>rôles</small></p><h4>BEKST Pro</h4><p>Logistique e-commerce, en production</p></div><div class="projet"><p class="chiffre">9<small>sites</small></p><h4>Sites web</h4><p>Livrés et en ligne (liste page 2)</p></div><div class="projet voir"><svg class="qr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" class="segno"><path class="qrline" stroke="#2c2b3f" d="M0 0.5h7m2 0h2m2 0h5m1 0h3m1 0h1m2 0h7m-33 1h1m5 0h1m2 0h2m2 0h5m2 0h3m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h2m2 0h3m2 0h2m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h5m1 0h1m1 0h1m2 0h2m1 0h1m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h1m2 0h1m4 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h4m3 0h2m3 0h1m1 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h5m2 0h1m2 0h1m2 0h3m-24 1h1m1 0h5m2 0h2m1 0h4m1 0h1m4 0h3m1 0h5m-30 1h1m2 0h1m4 0h1m1 0h1m6 0h3m1 0h2m2 0h2m1 0h2m1 0h1m-29 1h4m2 0h2m3 0h2m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h2m-32 1h2m2 0h2m1 0h3m2 0h1m1 0h1m1 0h1m2 0h3m2 0h1m3 0h3m-31 1h1m1 0h2m2 0h1m2 0h2m7 0h1m5 0h2m1 0h1m1 0h1m1 0h1m-30 1h1m1 0h2m1 0h1m2 0h1m3 0h4m2 0h2m1 0h1m2 0h1m2 0h4m-33 1h4m1 0h2m1 0h1m1 0h1m2 0h2m3 0h2m1 0h2m1 0h3m1 0h1m2 0h1m-28 1h2m1 0h1m3 0h2m3 0h1m1 0h5m2 0h2m1 0h3m-30 1h3m1 0h2m1 0h1m2 0h1m5 0h1m1 0h1m2 0h1m1 0h2m1 0h2m3 0h1m-33 1h1m1 0h1m1 0h2m1 0h2m2 0h4m1 0h2m1 0h2m2 0h1m2 0h2m1 0h4m-33 1h2m3 0h2m2 0h2m3 0h4m4 0h1m4 0h2m1 0h2m-32 1h2m1 0h1m1 0h1m1 0h3m2 0h1m1 0h2m1 0h6m2 0h1m1 0h4m1 0h1m-32 1h1m4 0h2m1 0h2m1 0h1m3 0h1m2 0h3m1 0h3m1 0h3m-30 1h2m1 0h1m3 0h1m2 0h1m2 0h1m1 0h1m2 0h1m4 0h1m2 0h1m2 0h1m2 0h1m-33 1h1m4 0h2m1 0h1m1 0h7m3 0h1m1 0h1m3 0h1m2 0h1m1 0h1m-32 1h1m2 0h1m1 0h1m1 0h2m3 0h1m1 0h2m5 0h1m2 0h1m2 0h6m-33 1h1m1 0h2m2 0h3m1 0h1m2 0h1m1 0h1m1 0h1m6 0h5m2 0h2m-25 1h1m1 0h5m1 0h1m1 0h2m1 0h2m1 0h1m3 0h1m1 0h3m-33 1h7m2 0h4m2 0h1m2 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1m1 0h1m1 0h2m3 0h5m-33 1h1m1 0h3m1 0h1m1 0h2m3 0h1m4 0h1m2 0h1m2 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h3m4 0h2m3 0h2m1 0h3m2 0h2m2 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m3 0h1m3 0h3m4 0h1m1 0h2m2 0h1m-31 1h1m5 0h1m2 0h1m3 0h2m1 0h1m1 0h4m3 0h2m1 0h3m-31 1h7m1 0h1m1 0h1m2 0h2m2 0h4m2 0h3m1 0h1m3 0h1"/></svg>
+<p>Tous mes projets<br>en un scan</p></div></div>
+    </section>
+  </div>
+</div>
+
+<div class="page">
+  <div class="haut2"><b>Hamadoun Cisse</b><span>Spécialiste SI, Data &amp; FinTech · CV 2/2</span></div>
+  <div class="corps">
+    <section>
+      <h2 class="trait">Stages</h2>
+      <div class="stages">
+        <div><b>Ada Tech SARL</b><p>Consultant Sage</p><span>Août — nov. 2024</span></div>
+        <div><b>Diarra Digital Solution</b><p>Développeur</p><span>Août — sept. 2023</span></div>
+        <div><b>AGS SARL</b><p>Technicien fibre optique</p><span>Août — oct. 2022</span></div>
+      </div>
     </section>
 
-    <div class="bas">
-      <section>
-        <h2>Compétences</h2>
-        <div class="comps"><div class="comp"><svg class="ill" viewBox="0 0 64 64" aria-hidden="true"><rect class="s" x="6" y="10" width="52" height="40" rx="4"/><path class="s" d="M6 20 H58"/><circle class="a2" cx="12" cy="15" r="1.8"/><circle class="a2" cx="18" cy="15" r="1.8"/><rect class="a" x="12" y="26" width="18" height="18" rx="2"/><path class="s" d="M36 28 h16 M36 36 h12 M36 44 h16"/></svg><div><h4>Front-end</h4><p>React · Next.js 15 · Bootstrap</p></div></div><div class="comp"><svg class="ill" viewBox="0 0 64 64" aria-hidden="true"><rect class="s" x="10" y="8" width="44" height="14" rx="2"/><rect class="s" x="10" y="26" width="44" height="14" rx="2"/><rect class="s" x="10" y="44" width="44" height="14" rx="2"/><circle class="a2" cx="46" cy="15" r="2.5"/><circle class="a2" cx="46" cy="33" r="2.5"/><circle class="a2" cx="46" cy="51" r="2.5"/></svg><div><h4>Back-end</h4><p>Django / DRF · Channels · Laravel · Python · Celery</p></div></div><div class="comp"><svg class="ill" viewBox="0 0 64 64" aria-hidden="true"><ellipse class="s" cx="32" cy="14" rx="20" ry="7"/><path class="s" d="M12 14 v34 a20 7 0 0 0 40 0 v-34 M12 31 a20 7 0 0 0 40 0"/><ellipse class="a" cx="32" cy="14" rx="20" ry="7"/></svg><div><h4>Données</h4><p>PostgreSQL · MySQL · SQL Server · Redis · Supabase · Power BI</p></div></div><div class="comp"><svg class="ill" viewBox="0 0 64 64" aria-hidden="true"><path class="s" d="M32 6 L54 14 V30 C54 44 44 54 32 58 C20 54 10 44 10 30 V14 Z"/><rect class="a" x="23" y="30" width="18" height="14" rx="2"/><path class="s" d="M26 30 v-5 a6 6 0 0 1 12 0 v5"/></svg><div><h4>Architecture &amp; sécurité</h4><p>Microservices · SSO / JWT RS256 · Accès par rôles</p></div></div><div class="comp"><svg class="ill" viewBox="0 0 64 64" aria-hidden="true"><rect class="s" x="6" y="28" width="16" height="14" rx="1"/><rect class="s" x="24" y="28" width="16" height="14" rx="1"/><rect class="a" x="42" y="28" width="16" height="14" rx="1"/><rect class="a" x="15" y="12" width="16" height="14" rx="1"/><rect class="s" x="33" y="12" width="16" height="14" rx="1"/><path class="s" d="M4 48 c10 8 46 8 56 0"/></svg><div><h4>DevOps &amp; réseau</h4><p>Docker · nginx · VPS · Linux · cPanel · MikroTik · Starlink</p></div></div><div class="comp"><svg class="ill" viewBox="0 0 64 64" aria-hidden="true"><rect class="s" x="8" y="20" width="48" height="34" rx="4"/><path class="s" d="M24 20 v-6 h16 v6"/><polyline class="s" points="14,46 24,38 32,42 44,30 50,32"/><circle class="a" cx="44" cy="30" r="3"/></svg><div><h4>Métier</h4><p>Cahier des charges · Gestion de projet · Mobile money · Scoring de crédit · Sage</p></div></div></div>
-      </section>
-      <section>
-        <h2>Formation</h2>
+    <section>
+      <h2>Compétences</h2>
+      <div class="comps"><div class="comp"><svg class="ill" viewBox="0 0 64 64" aria-hidden="true"><rect class="s" x="6" y="10" width="52" height="40" rx="4"/><path class="s" d="M6 20 H58"/><circle class="a2" cx="12" cy="15" r="1.8"/><circle class="a2" cx="18" cy="15" r="1.8"/><rect class="a" x="12" y="26" width="18" height="18" rx="2"/><path class="s" d="M36 28 h16 M36 36 h12 M36 44 h16"/></svg><div><h4>Front-end</h4><p>React · Next.js 15 · Bootstrap</p></div></div><div class="comp"><svg class="ill" viewBox="0 0 64 64" aria-hidden="true"><rect class="s" x="10" y="8" width="44" height="14" rx="2"/><rect class="s" x="10" y="26" width="44" height="14" rx="2"/><rect class="s" x="10" y="44" width="44" height="14" rx="2"/><circle class="a2" cx="46" cy="15" r="2.5"/><circle class="a2" cx="46" cy="33" r="2.5"/><circle class="a2" cx="46" cy="51" r="2.5"/></svg><div><h4>Back-end</h4><p>Django / Django REST · Django Channels · Laravel · Python · Celery</p></div></div><div class="comp"><svg class="ill" viewBox="0 0 64 64" aria-hidden="true"><ellipse class="s" cx="32" cy="14" rx="20" ry="7"/><path class="s" d="M12 14 v34 a20 7 0 0 0 40 0 v-34 M12 31 a20 7 0 0 0 40 0"/><ellipse class="a" cx="32" cy="14" rx="20" ry="7"/></svg><div><h4>Données</h4><p>PostgreSQL · MySQL · SQL Server · SQLite · Redis · Supabase · Power BI</p></div></div><div class="comp"><svg class="ill" viewBox="0 0 64 64" aria-hidden="true"><path class="s" d="M32 6 L54 14 V30 C54 44 44 54 32 58 C20 54 10 44 10 30 V14 Z"/><rect class="a" x="23" y="30" width="18" height="14" rx="2"/><path class="s" d="M26 30 v-5 a6 6 0 0 1 12 0 v5"/></svg><div><h4>Architecture &amp; sécurité</h4><p>Microservices · SSO / JWT RS256 · Contrôle d'accès par rôles</p></div></div><div class="comp"><svg class="ill" viewBox="0 0 64 64" aria-hidden="true"><rect class="s" x="6" y="28" width="16" height="14" rx="1"/><rect class="s" x="24" y="28" width="16" height="14" rx="1"/><rect class="a" x="42" y="28" width="16" height="14" rx="1"/><rect class="a" x="15" y="12" width="16" height="14" rx="1"/><rect class="s" x="33" y="12" width="16" height="14" rx="1"/><path class="s" d="M4 48 c10 8 46 8 56 0"/></svg><div><h4>DevOps / infra</h4><p>Docker · nginx · VPS · Linux · cPanel · Windows Server</p></div></div><div class="comp"><svg class="ill" viewBox="0 0 64 64" aria-hidden="true"><rect class="s" x="8" y="20" width="48" height="34" rx="4"/><path class="s" d="M24 20 v-6 h16 v6"/><polyline class="s" points="14,46 24,38 32,42 44,30 50,32"/><circle class="a" cx="44" cy="30" r="3"/></svg><div><h4>Métier</h4><p>Cahier des charges · Gestion de projet · Finance digitale · Inclusion financière · Mobile money · Scoring de crédit · Sage</p></div></div></div>
+    </section>
+
+    <section>
+      <h2>Formation</h2>
+      <div class="formations">
         <div class="diplome"><div class="ico"><svg viewBox="0 0 64 64"><path d="M6 22 L32 8 L58 22 z"/><path d="M12 26 v20 M24 26 v20 M40 26 v20 M52 26 v20 M6 52 h52"/></svg></div>
-          <div><b>Master Banque et Ingénierie Financière</b><span>IAM, Bamako · 2024 — 2026</span><em>Mémoire : « De la data au crédit : comment les FinTech rendent bancables les producteurs de coton du Mali »</em><span class="etiquette">Soutenance à venir</span></div></div>
+          <div><b>Master Banque et Ingénierie Financière</b><span>Institut Africain de Management (IAM), Bamako · nov. 2024 — 2026</span><em>Mémoire : « De la data au crédit : comment les FinTech rendent bancables les producteurs de coton du Mali »</em><span class="etiquette">Soutenance à venir</span></div></div>
         <div class="diplome"><div class="ico"><svg viewBox="0 0 64 64"><rect x="8" y="14" width="48" height="30" rx="3"/><path d="M4 50 h56"/><path d="M26 24 l-6 5 6 5 M38 24 l6 5 -6 5"/></svg></div>
-          <div><b>Licence Informatique de gestion</b><span>IAM, Bamako · 2021 — 2024</span><em>Option Développement avancé</em></div></div>
-      </section>
-    </div>
+          <div><b>Licence Informatique de gestion</b><span>IAM, Bamako · nov. 2021 — août 2024</span><em>Option Développement avancé</em></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sites web livrés</h2>
+      <div class="sites"><span>Groupe Diallo &amp; Associés</span><span>Toguna Mining</span><span>Toguna Mining — liens</span><span>Toguna Motors — catalogue</span><span>Toguna Motors — showroom</span><span>VP — Vêtement Palace</span><span>Sa'Hello</span><span>Farafinatignɛ</span><span>S-ComPlus</span></div>
+    </section>
+
+    <div class="final"><svg class="qr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" class="segno"><path class="qrline" stroke="#2c2b3f" d="M0 0.5h7m2 0h2m2 0h5m1 0h3m1 0h1m2 0h7m-33 1h1m5 0h1m2 0h2m2 0h5m2 0h3m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h2m2 0h3m2 0h2m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h5m1 0h1m1 0h1m2 0h2m1 0h1m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h1m2 0h1m4 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h4m3 0h2m3 0h1m1 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h5m2 0h1m2 0h1m2 0h3m-24 1h1m1 0h5m2 0h2m1 0h4m1 0h1m4 0h3m1 0h5m-30 1h1m2 0h1m4 0h1m1 0h1m6 0h3m1 0h2m2 0h2m1 0h2m1 0h1m-29 1h4m2 0h2m3 0h2m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h2m-32 1h2m2 0h2m1 0h3m2 0h1m1 0h1m1 0h1m2 0h3m2 0h1m3 0h3m-31 1h1m1 0h2m2 0h1m2 0h2m7 0h1m5 0h2m1 0h1m1 0h1m1 0h1m-30 1h1m1 0h2m1 0h1m2 0h1m3 0h4m2 0h2m1 0h1m2 0h1m2 0h4m-33 1h4m1 0h2m1 0h1m1 0h1m2 0h2m3 0h2m1 0h2m1 0h3m1 0h1m2 0h1m-28 1h2m1 0h1m3 0h2m3 0h1m1 0h5m2 0h2m1 0h3m-30 1h3m1 0h2m1 0h1m2 0h1m5 0h1m1 0h1m2 0h1m1 0h2m1 0h2m3 0h1m-33 1h1m1 0h1m1 0h2m1 0h2m2 0h4m1 0h2m1 0h2m2 0h1m2 0h2m1 0h4m-33 1h2m3 0h2m2 0h2m3 0h4m4 0h1m4 0h2m1 0h2m-32 1h2m1 0h1m1 0h1m1 0h3m2 0h1m1 0h2m1 0h6m2 0h1m1 0h4m1 0h1m-32 1h1m4 0h2m1 0h2m1 0h1m3 0h1m2 0h3m1 0h3m1 0h3m-30 1h2m1 0h1m3 0h1m2 0h1m2 0h1m1 0h1m2 0h1m4 0h1m2 0h1m2 0h1m2 0h1m-33 1h1m4 0h2m1 0h1m1 0h7m3 0h1m1 0h1m3 0h1m2 0h1m1 0h1m-32 1h1m2 0h1m1 0h1m1 0h2m3 0h1m1 0h2m5 0h1m2 0h1m2 0h6m-33 1h1m1 0h2m2 0h3m1 0h1m2 0h1m1 0h1m1 0h1m6 0h5m2 0h2m-25 1h1m1 0h5m1 0h1m1 0h2m1 0h2m1 0h1m3 0h1m1 0h3m-33 1h7m2 0h4m2 0h1m2 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1m1 0h1m1 0h2m3 0h5m-33 1h1m1 0h3m1 0h1m1 0h2m3 0h1m4 0h1m2 0h1m2 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h3m4 0h2m3 0h2m1 0h3m2 0h2m2 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m3 0h1m3 0h3m4 0h1m1 0h2m2 0h1m-31 1h1m5 0h1m2 0h1m3 0h2m1 0h1m1 0h4m3 0h2m1 0h3m-31 1h7m1 0h1m1 0h1m2 0h2m2 0h4m2 0h3m1 0h1m3 0h1"/></svg>
+<div><b>Voir tous mes projets</b><p>Projets détaillés, sites en ligne et captures sur mon portfolio :<br>hamadoun23.github.io/PortfolioHamadoun</p></div></div>
   </div>
 </div>
 </body>
