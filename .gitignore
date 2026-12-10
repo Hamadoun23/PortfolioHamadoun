@@ -1,0 +1,14 @@
+# notes et réglages locaux
+CLAUDE.md
+.claude/
+__pycache__/
+# photos originales (non publiées)
+images/*.jpg
+images/*.JPG
+images/*.jpeg
+# seules les photos réellement affichées sont publiées
+images/photos/*
+!images/photos/buste.webp
+!images/photos/poste-travail.webp
+!images/photos/studio-detoure.webp
+!images/photos/og.jpg
