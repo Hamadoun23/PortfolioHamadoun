@@ -104,8 +104,6 @@ h1, h2, h3, h4, p { margin: 0; }
 .hero-gauche, .hero-droite { position: absolute; z-index: 2; width: 180px; color: var(--bleu-nuit); font-size: 12.5px; line-height: 1.5; }
 .hero-gauche { left: 22px; top: 42%; }
 .hero-droite { right: 22px; top: 46%; }
-.hero-droite:has(.hero-bio) { top: max(84px, 50% - 230px); width: 230px; }
-.hero-bio { font-size: 12px; line-height: 1.55; }
 .mini-carte {
   margin: 0 0 18px; width: 108px; padding: 4px; border-radius: 6px;
   background: linear-gradient(150deg, #fff, #9a9db3 30%, #fff 50%, #5f6180 75%, #e7e8ef);
@@ -129,7 +127,6 @@ h1, h2, h3, h4, p { margin: 0; }
 @media (min-width: 1100px) {
   .hero-gauche { left: 52px; width: 200px; }
   .hero-droite { right: 52px; width: 200px; }
-  .hero-droite:has(.hero-bio) { width: 260px; right: 40px; }
   .mini-carte { width: 118px; }
 }
 
@@ -462,5 +459,15 @@ figure.polaroid { margin: 0; }
   .methode-num { margin-bottom: 8px; }
 }
 .carte-menu a.pied-cv { display: inline-flex; align-items: center; min-height: 40px; margin-top: 14px; padding: 0 18px; border-radius: 99px; background: var(--blanc); color: var(--bleu-nuit); font: 600 12px/1 var(--police); letter-spacing: .08em; text-transform: uppercase; }
-/* écrans moyens : buste un peu plus petit pour laisser la place à la bio */
-@media (min-width: 700px) and (max-width: 1099px) { .hero-buste { height: 78%; } }
+
+/* hero : nom et titre sous le badge */
+.hero-droite .hero-nom { font: 400 clamp(1.6rem, 2.6vw, 2.4rem)/1 var(--titre); text-transform: uppercase; letter-spacing: .01em; color: var(--bleu-nuit); }
+.hero-droite .hero-titre-pro { margin-top: 8px; font: 600 12px/1.4 var(--police); letter-spacing: .14em; text-transform: uppercase; color: #4a4966; }
+@media (max-width: 699px) {
+  .hero-droite .hero-nom, .hero-droite .hero-titre-pro { display: block; text-align: right; }
+  .hero-droite .hero-nom { margin-top: 10px; font-size: 1.15rem; }
+  .hero-droite .hero-titre-pro { margin-top: 4px; font-size: 9px; letter-spacing: .1em; }
+}
+/* profil : bio longue */
+.profil-intro .profil-bio { max-width: 56ch; font-size: clamp(.98rem, 1.5vw, 1.1rem); line-height: 1.65; }
+.entete .burger { grid-column: 3; justify-self: end; }
