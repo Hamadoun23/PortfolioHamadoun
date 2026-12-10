@@ -14,7 +14,7 @@ with sync_playwright() as p:
     page.goto((R / "outils" / "cv.html").as_uri(), wait_until="networkidle")
     page.evaluate("document.fonts.ready")
     # contrôle : le contenu doit tenir dans la page
-    debord = page.evaluate("[...document.querySelectorAll('.cote, .main')].map(e => e.scrollHeight - e.clientHeight)")
+    debord = page.evaluate("[...document.querySelectorAll('.page, .corps')].map(e => e.scrollHeight - e.clientHeight)")
     print("débordement (px) :", debord)
     page.pdf(path=str(sortie), format="A4", print_background=True, margin={"top": "0", "right": "0", "bottom": "0", "left": "0"})
     if apercu:
