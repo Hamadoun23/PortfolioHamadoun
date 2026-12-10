@@ -142,7 +142,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .piste { overflow-x: auto; scrollbar-width: none; padding: 30px 0 0; }
 .piste::-webkit-scrollbar { display: none; }
 .piste-cartes { display: flex; gap: clamp(30px, 6vw, 110px); width: max-content; padding: 0 max(20px, 8vw) 40px; }
-.carte { width: clamp(190px, 58vw, 300px); text-align: center; outline: none; cursor: pointer; perspective: 1200px; }
+.carte { width: clamp(190px, 58vw, 300px); text-align: center; outline: none; }
 .carte:nth-child(even) { margin-top: 9svh; }
 .carte:focus-visible .carte-inner { outline: 2px solid var(--blanc); outline-offset: 6px; border-radius: 12px; }
 .carte-inner {
@@ -285,7 +285,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .formation article p { color: var(--texte-sombre); font-size: 15px; }
 .formation em { color: var(--blanc); }
 .etiquette { display: inline-block; margin-top: 16px; padding: 7px 13px; border-radius: 99px; background: var(--blanc); color: var(--bleu-nuit); font: 600 11px/1 var(--police); letter-spacing: .16em; text-transform: uppercase; }
-@media (min-width: 800px) { .formation-grille { grid-template-columns: 1.3fr 1fr; } }
+@media (min-width: 800px) { .formation-grille { grid-template-columns: 1fr 1fr; } }
 
 .competences { margin-top: 100px; }
 .comp-liste { margin: 0; border-top: 2px solid var(--bleu-nuit); }
@@ -473,3 +473,45 @@ figure.polaroid { margin: 0; }
 .entete .burger { grid-column: 3; justify-self: end; }
 /* mobile : pas de petite photo à gauche dans le hero */
 @media (max-width: 699px) { .hero-gauche { display: none; } }
+
+/* citation : cartes côte à côte, légendes lisibles */
+.polaroid { width: clamp(104px, 24vw, 300px); }
+@media (max-width: 699px) {
+  .polaroid { padding: 6px 6px 28px; }
+  .polaroid figcaption { bottom: 8px; font-size: 10.5px; letter-spacing: .02em; }
+}
+.gantt-nom .gantt-date { display: block; margin-bottom: 4px; font: 700 11px/1.2 var(--police); letter-spacing: .12em; text-transform: uppercase; color: #6a6985; }
+
+/* formation : une photo en tête de chaque carte */
+.formation article { display: flex; flex-direction: column; gap: 4px; overflow: hidden; }
+.formation-photo { position: relative; margin: -24px -24px 18px; height: clamp(240px, 34vw, 380px); }
+.formation-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.formation-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(44,43,63,.9)); }
+.formation-photo figcaption { position: absolute; z-index: 1; right: 14px; bottom: 10px; font: 600 10.5px/1 var(--police); letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.75); }
+.formation article .etiquette { align-self: flex-start; margin-top: 6px; }
+.formation-role { display: flex; gap: 14px; align-items: flex-start; margin-top: 14px; padding: 16px; border-radius: 10px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); }
+.formation-role .ill { width: 38px; flex: none; }
+.formation-role strong { display: block; font: 400 1.25rem/1.1 var(--titre); text-transform: uppercase; color: var(--blanc); }
+.formation-role span { display: block; margin-top: 5px; font-size: 14px; line-height: 1.5; color: var(--texte-sombre); }
+
+/* activités : hackathon et club Finance */
+.activites { margin-top: 100px; }
+.activites-grille { display: grid; gap: 16px; }
+@media (min-width: 800px) { .activites-grille { grid-template-columns: 1fr 1fr; } }
+.activite { display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; background: var(--bleu-nuit); color: var(--blanc); }
+.activite-photo { margin: 0; aspect-ratio: 3 / 2; }
+.activite-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.activite-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; aspect-ratio: 3 / 2; }
+.activite-duo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.activite-texte { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 22px 24px 26px; }
+.activite .date { font: 700 11px/1.3 var(--police); letter-spacing: .14em; text-transform: uppercase; color: var(--texte-sombre); }
+.activite h4 { font: 400 clamp(1.4rem, 2.8vw, 2rem)/1.05 var(--titre); text-transform: uppercase; color: var(--blanc); }
+.activite p { font-size: 15px; line-height: 1.55; color: var(--texte-sombre); }
+.activite p strong { color: var(--blanc); }
+/* photo verticale dans un cadre paysage : la même photo floutée remplit le fond */
+.activite-flou { position: relative; overflow: hidden; }
+.activite-flou img { position: absolute; inset: 0; object-fit: contain; }
+.activite-flou img.fond { object-fit: cover; filter: blur(22px) brightness(.55) saturate(1.1); transform: scale(1.2); }
+.etiquette sup { font-size: .72em; line-height: 0; letter-spacing: 0; text-transform: none; vertical-align: 0; position: relative; top: -.45em; margin-left: 1px; }
+.carte-lien { margin-top: 8px; font-size: 13px; }
+.carte-lien a { color: var(--blanc); text-underline-offset: 3px; }

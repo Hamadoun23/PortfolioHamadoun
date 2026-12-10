@@ -45,11 +45,6 @@
     cartes.style.transform = `translate3d(${x}px,0,0)`;
     regle.style.transform = `translate3d(${x}px,0,0)`;
   };
-  projets.querySelectorAll(".carte").forEach((c) => {
-    const retourner = () => c.classList.toggle("retournee");
-    c.addEventListener("click", (e) => { if (!e.target.closest("a")) retourner(); });
-    c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); retourner(); } });
-  });
 
   /* ---------- matrice de points qui glisse ---------- */
   const points = document.querySelector(".points");
@@ -78,7 +73,7 @@
     polaroids.forEach((img) => {
       const d = parseFloat(img.style.getPropertyValue("--d")) || 0;
       const q = borne((p - 0.5 - d * 0.5) / 0.3);           // 0 → 1 : la photo monte
-      const x = parseFloat(img.style.getPropertyValue("--x")) * (etroit ? 0.9 : 2.2);
+      const x = parseFloat(img.style.getPropertyValue("--x")) * 2.2;   // ±110 % : les cartes ne se recouvrent pas
       const r = parseFloat(img.style.getPropertyValue("--r"));
       const y = (1 - q) * innerHeight * 1.1;
       img.style.transform = `translate(calc(-50% + ${x}%), calc(-50% + ${y}px)) rotate(${r * (0.4 + q * 0.6)}deg)`;
