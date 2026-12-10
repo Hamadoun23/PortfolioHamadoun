@@ -1,10 +1,10 @@
-"""CV : outils/cv.html -> cv/hamadoun-cisse-cv.pdf (A4, une page) + aperçu PNG."""
+"""CV : outils/cv.html -> cv/Hamadoun-CISSE-CV.pdf (A4, deux pages) + aperçu PNG."""
 from pathlib import Path
 import sys
 from playwright.sync_api import sync_playwright
 
 R = Path(__file__).resolve().parent.parent
-sortie = R / "cv" / "hamadoun-cisse-cv.pdf"
+sortie = R / "cv" / "Hamadoun-CISSE-CV.pdf"
 sortie.parent.mkdir(exist_ok=True)
 apercu = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 
