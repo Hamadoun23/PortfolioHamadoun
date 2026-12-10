@@ -458,3 +458,4 @@ figure.polaroid { margin: 0; }
   .methode p { font-size: .95rem; }
   .methode-num { margin-bottom: 8px; }
 }
+.carte-menu a.pied-cv { display: inline-flex; align-items: center; min-height: 40px; margin-top: 14px; padding: 0 18px; border-radius: 99px; background: var(--blanc); color: var(--bleu-nuit); font: 600 12px/1 var(--police); letter-spacing: .08em; text-transform: uppercase; }

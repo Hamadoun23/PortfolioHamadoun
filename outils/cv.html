@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>CV — Hamadoun CISSE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  :root { --nuit: #2C2B3F; --kit: #121619; --profond: #111C36; --gris: #5b5a74; --trait: #dcdce6; }
+  html, body { margin: 0; }
+  body { font: 400 8.9pt/1.42 "Inter", sans-serif; color: var(--kit); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; display: grid; grid-template-columns: 66mm 1fr; overflow: hidden; }
+  h1, h2, h3, p, ul { margin: 0; }
+
+  /* colonne gauche */
+  .cote { background: linear-gradient(175deg, var(--nuit), var(--profond)); color: #fff; padding: 12mm 7mm 10mm 8mm; display: flex; flex-direction: column; gap: 6.2mm; }
+  .photo { width: 40mm; height: 40mm; margin: 0 auto 1mm; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 50% 30%, #f3f3f6, #c9cae0); border: 1.2mm solid rgba(255,255,255,.14); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; }
+  .cote h2 { font: 400 11pt/1 "Anton", sans-serif; letter-spacing: .08em; text-transform: uppercase; padding-bottom: 1.6mm; margin-bottom: 2.4mm; border-bottom: .3mm solid rgba(255,255,255,.25); }
+  .contact p { display: flex; gap: 2.2mm; align-items: center; margin-bottom: 1.5mm; font-size: 8.3pt; }
+  .contact svg { width: 3.6mm; height: 3.6mm; flex: none; fill: none; stroke: #c9cae0; stroke-width: 2; }
+  .comp h3 { font: 600 6.8pt/1.3 "Inter"; letter-spacing: .16em; text-transform: uppercase; color: #c9cae0; margin: 2.2mm 0 1mm; }
+  .comp h3:first-of-type { margin-top: 0; }
+  .puces { display: flex; flex-wrap: wrap; gap: 1mm; }
+  .puces span { padding: .7mm 1.9mm; border-radius: 9mm; background: rgba(255,255,255,.1); font-size: 7.3pt; line-height: 1.3; }
+  .formation article { margin-bottom: 2.6mm; }
+  .formation h4 { margin: 0; font: 600 8.6pt/1.3 "Inter"; }
+  .formation .date { font-size: 7.4pt; color: #c9cae0; }
+  .formation em { display: block; margin-top: .8mm; font-size: 7.5pt; color: rgba(255,255,255,.78); }
+  .etiquette { display: inline-block; margin-top: 1mm; padding: .5mm 2mm; border-radius: 9mm; background: #fff; color: var(--nuit); font: 600 6.4pt/1.3 "Inter"; letter-spacing: .1em; text-transform: uppercase; }
+  .langues p { font-size: 8.3pt; }
+
+  /* colonne principale */
+  .main { padding: 12mm 11mm 10mm 10mm; display: flex; flex-direction: column; }
+  h1 { font: 400 31pt/.95 "Anton", sans-serif; text-transform: uppercase; color: var(--nuit); letter-spacing: .01em; }
+  .titre { margin-top: 2mm; font: 600 10.3pt/1.3 "Inter"; color: var(--nuit); }
+  .sous { font-size: 8.4pt; color: var(--gris); margin-top: .6mm; }
+  .profil { margin-top: 4.5mm; padding: 3.4mm 4mm; border-left: 1.1mm solid var(--nuit); background: #f1f1f6; font-size: 8.8pt; }
+  .main h2 { display: flex; align-items: center; gap: 3mm; margin: 4.6mm 0 2.4mm; font: 400 13pt/1 "Anton", sans-serif; letter-spacing: .05em; text-transform: uppercase; color: var(--nuit); }
+  .main h2::after { content: ""; flex: 1; height: .35mm; background: var(--trait); }
+  .poste { margin-bottom: 3mm; }
+  .poste-tete { display: flex; justify-content: space-between; gap: 3mm; align-items: baseline; }
+  .poste h3 { font: 700 9.3pt/1.3 "Inter"; color: var(--kit); }
+  .poste .date { flex: none; font: 600 7.4pt/1.3 "Inter"; letter-spacing: .06em; text-transform: uppercase; color: var(--gris); }
+  .poste .role { font-size: 8.3pt; color: var(--gris); font-style: italic; }
+  .poste ul { margin-top: 1mm; padding-left: 4mm; }
+  .poste li { margin-bottom: .5mm; }
+  .projets { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm; }
+  .projet { padding: 2.8mm 3.2mm; border: .3mm solid var(--trait); border-radius: 2.4mm; }
+  .projet h3 { font: 400 10.5pt/1.1 "Anton", sans-serif; letter-spacing: .03em; text-transform: uppercase; color: var(--nuit); }
+  .projet .client { font: 600 6.9pt/1.3 "Inter"; letter-spacing: .1em; text-transform: uppercase; color: var(--gris); margin: .6mm 0 1.2mm; }
+  .projet p { font-size: 8.1pt; line-height: 1.38; }
+  .projet .pile { margin-top: 1.2mm; font: 500 7pt/1.3 ui-monospace, Consolas, monospace; color: var(--nuit); }
+  .stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4mm; margin-bottom: 4mm; }
+  .stages div { font-size: 8pt; }
+  .stages b { display: block; font-size: 8.4pt; }
+  .stages span { color: var(--gris); font-size: 7.4pt; }
+  .pied { margin-top: auto; padding-top: 2.4mm; border-top: .3mm solid var(--trait); display: flex; justify-content: space-between; font-size: 7.6pt; color: var(--gris); }
+  .pied b { color: var(--nuit); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <aside class="cote">
+    <div class="photo"><img src="../images/photos/buste.webp" alt=""></div>
+
+    <section class="contact">
+      <h2>Contact</h2>
+      <p><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>+223 83 75 70 33 (WhatsApp)</p>
+      <p><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>cissehamadoun23@gmail.com</p>
+      <p><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Bamako, Mali</p>
+      <p><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>hamadoun23.github.io<br>/PortfolioHamadoun</span></p>
+    </section>
+
+    <section class="comp">
+      <h2>Compétences</h2>
+      <h3>Front-end</h3><div class="puces"><span>React</span><span>Next.js 15</span><span>Bootstrap</span></div>
+      <h3>Back-end</h3><div class="puces"><span>Django / DRF</span><span>Django Channels</span><span>Laravel</span><span>Python</span><span>Celery</span></div>
+      <h3>Données</h3><div class="puces"><span>PostgreSQL</span><span>MySQL</span><span>SQL Server</span><span>Redis</span><span>Supabase</span><span>Power BI</span></div>
+      <h3>Architecture &amp; sécurité</h3><div class="puces"><span>Microservices</span><span>SSO / JWT RS256</span><span>Accès par rôles</span></div>
+      <h3>DevOps &amp; réseau</h3><div class="puces"><span>Docker</span><span>nginx</span><span>VPS / Linux</span><span>cPanel</span><span>MikroTik</span><span>Starlink</span></div>
+      <h3>Métier</h3><div class="puces"><span>Cahier des charges</span><span>Gestion de projet</span><span>Finance digitale</span><span>Mobile money</span><span>Scoring de crédit</span><span>Sage</span></div>
+    </section>
+
+    <section class="formation">
+      <h2>Formation</h2>
+      <article>
+        <h4>Master Banque et Ingénierie Financière</h4>
+        <span class="date">IAM, Bamako · nov. 2024 — 2026</span>
+        <em>Mémoire : « De la data au crédit : comment les FinTech rendent bancables les producteurs de coton du Mali »</em>
+        <span class="etiquette">Soutenance à venir</span>
+      </article>
+      <article>
+        <h4>Licence Informatique de gestion</h4>
+        <span class="date">IAM, Bamako · nov. 2021 — août 2024</span>
+        <em>Option Développement avancé</em>
+      </article>
+    </section>
+
+    <section class="langues">
+      <h2>Langues</h2>
+      <p>Français · Bambara · Anglais</p>
+    </section>
+  </aside>
+
+  <main class="main">
+    <h1>Hamadoun Cisse</h1>
+    <p class="titre">Spécialiste SI, Data &amp; FinTech</p>
+    <p class="sous">Concepteur-développeur full-stack et consultant</p>
+
+    <p class="profil">Je conçois et mets en production des ERP, des plateformes métier et des sites web pour des entreprises maliennes. Formé en informatique de gestion puis en banque et ingénierie financière, je relie la technique aux enjeux métier — finance digitale, inclusion financière, données et pilotage — de la définition des besoins (cahier des charges) jusqu'à la mise en production et au suivi.</p>
+
+    <h2>Expérience</h2>
+    <div class="poste">
+      <div class="poste-tete"><h3>Groupe Diallo &amp; Associés (GDA)</h3><span class="date">Mai 2025 — aujourd'hui</span></div>
+      <p class="role">Développeur, puis concepteur-développeur full-stack &amp; chargé IT</p>
+      <ul>
+        <li>Conception et mise en production de GDA Hub, ERP en microservices du groupe.</li>
+        <li>Applications internes, déploiement sur VPS et mutualisé ; administration Linux, cPanel, nginx, Docker ; support et infrastructure IT.</li>
+      </ul>
+    </div>
+    <div class="poste">
+      <div class="poste-tete"><h3>Consultant indépendant</h3><span class="date">2023 — aujourd'hui</span></div>
+      <p class="role">Accompagnement digital des entreprises, du besoin à la production</p>
+      <ul>
+        <li>Bekst Express (BEKST Pro), Valérie Tech (suivi GPS web et mobile), Dilitech via Dymo Labs (DiliOne).</li>
+        <li>9 sites web livrés : GDA, Toguna Mining, Toguna Motors, VP — Vêtement Palace, Sa'Hello, Farafinatignɛ, S-ComPlus…</li>
+      </ul>
+    </div>
+    <div class="poste">
+      <div class="poste-tete"><h3>Réseau WiFi Zone — activité indépendante</h3><span class="date">2025 — aujourd'hui</span></div>
+      <ul><li>Gestion d'un réseau de plus de 50 utilisateurs actifs : MikroTik, Tenda, Grandstream, Starlink ; DHCP, NAT, firewall.</li></ul>
+    </div>
+
+    <h2>Projets phares</h2>
+    <div class="projets">
+      <div class="projet">
+        <h3>GDA Hub — ERP</h3><p class="client">Groupe Diallo &amp; Associés</p>
+        <p>Compte unique (SSO), jetons signés RS256, droits par application. 6 applications : RH/finance, production, campagnes bancaires BDM / UBA, chantiers, planning, fonds Hadj.</p>
+        <p class="pile">React · Django REST · PostgreSQL · Docker</p>
+      </div>
+      <div class="projet">
+        <h3>DiliOne</h3><p class="client">Dilitech, via Dymo Labs</p>
+        <p>Cahier des charges, site vitrine, catalogue et logiciel de gestion : CRM avec score client, ventes, stocks partagés, SAV. Temps réel entre Bamako et 6 pays partenaires.</p>
+        <p class="pile">Next.js 15 · Django 5 · Channels · VPS</p>
+      </div>
+      <div class="projet">
+        <h3>BEKST Pro</h3><p class="client">Bekst Express · en production</p>
+        <p>Plateforme logistique e-commerce : 8 rôles cloisonnés, suivi des commandes jusqu'aux livraisons, comptabilité des e-commerçants.</p>
+        <p class="pile">Next.js · Django · Celery / Redis · Supabase</p>
+      </div>
+      <div class="projet">
+        <h3>Campagnes BDM SA</h3><p class="client">BDM SA · avril 2026</p>
+        <p>Suivi des campagnes de vente de cartes : application web et mobile, développement et pilotage, tableaux de bord et reporting complet.</p>
+        <p class="pile">Web · Mobile · Reporting</p>
+      </div>
+    </div>
+
+    <h2>Stages</h2>
+    <div class="stages">
+      <div><b>Ada Tech SARL</b>Consultant Sage<br><span>Août — nov. 2024</span></div>
+      <div><b>Diarra Digital Solution</b>Développeur<br><span>Août — sept. 2023</span></div>
+      <div><b>AGS SARL</b>Technicien fibre optique<br><span>Août — oct. 2022</span></div>
+    </div>
+
+    <p class="pied"><span>Portfolio complet : <b>hamadoun23.github.io/PortfolioHamadoun</b></span><span>Bamako, 2026</span></p>
+  </main>
+
+</div>
+</body>
+</html>

@@ -16,7 +16,7 @@ pied de page avec carte menu.
 Aperçu local : `python -m http.server 5590 --bind 127.0.0.1` puis http://127.0.0.1:5590
 
 ## À compléter (TODO)
-- CV PDF : déposer `cv/hamadoun-cisse-cv.pdf` et décommenter le lien dans le pied de page.
+- CV PDF : généré par `python outils/cv.py` depuis `outils/cv.html` → `cv/hamadoun-cisse-cv.pdf` (lien dans le menu et le pied de page).
 - Domaine définitif : remplacer `hamadoun23.github.io/PortfolioHamadoun` dans `index.html`, `sitemap.xml`, `robots.txt`.
 - Orthographe « Valérie Tech » / « Valery Tech ».
 - Vidéo Facebook : sujet et emplacement à préciser.
