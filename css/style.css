@@ -471,3 +471,5 @@ figure.polaroid { margin: 0; }
 /* profil : bio longue */
 .profil-intro .profil-bio { max-width: 56ch; font-size: clamp(.98rem, 1.5vw, 1.1rem); line-height: 1.65; }
 .entete .burger { grid-column: 3; justify-self: end; }
+/* mobile : pas de petite photo à gauche dans le hero */
+@media (max-width: 699px) { .hero-gauche { display: none; } }
